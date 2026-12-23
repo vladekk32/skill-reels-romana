@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ro">
+<meta charset="utf-8">
+<title>Miniatură</title>
+<script>
+// DATE: schimbă doar ce e aici.
+const DATE = {
+  fel: "mare",            // "mare", "contrast" sau "obiect"
+  text: "NU MAI *GHICI*", // cuvintele dintre *steluțe* primesc culoarea de accent
+  eticheta: "",           // rând mic deasupra, opțional
+  // doar pentru "contrast"
+  stanga: "GREȘIT",
+  dreapta: "CORECT",
+  // doar pentru "obiect"
+  poza: "",               // numele pozei din același folder, de exemplu "eu.jpg"
+  simbol: "▶",            // apare dacă nu există poză
+  // culori
+  fundal: "#14122b",
+  fundal2: "#4a1d6b",
+  litere: "#ffffff",
+  accent: "#ffd43b"
+};
+// SFÂRȘIT DATE
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  html, body { width: 1280px; height: 720px; overflow: hidden }
+  body { font-family: "Segoe UI Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+         font-weight: 900; line-height: 1.02; color: var(--litere); background: var(--fundal) }
+  #cadru { position: absolute; inset: 0;
+           background: radial-gradient(circle at 70% 25%, var(--fundal2), var(--fundal) 75%) }
+  .zona { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 18px }
+  .text { overflow-wrap: normal; text-shadow: 0 8px 0 rgba(0,0,0,.35) }
+  .text b { color: var(--accent); font-weight: inherit }
+  .eticheta { align-self: flex-start; font-size: 44px; padding: 10px 24px; border-radius: 14px;
+              background: var(--accent); color: var(--fundal) }
+  .jumatate { position: absolute; top: 0; bottom: 0; width: 50% }
+  .jumatate .zona { inset: 70px 50px 200px; text-align: center }
+  .banda { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: var(--fundal) }
+  .poza { position: absolute; right: 0; top: 0; width: 560px; height: 720px; object-fit: cover }
+  .simbol { position: absolute; right: 90px; top: 130px; width: 440px; height: 440px; border-radius: 90px;
+            background: var(--accent); color: var(--fundal); font-size: 260px; line-height: 1;
+            display: flex; align-items: center; justify-content: center; transform: rotate(-6deg);
+            box-shadow: 0 24px 0 rgba(0,0,0,.35) }
+</style>
+<body><div id="cadru"></div>
+<script>
+  const cadru = document.getElementById("cadru");
+  for (const c of ["fundal", "fundal2", "litere", "accent"])
+    document.documentElement.style.setProperty("--" + c, DATE[c]);
+
+  function el(clasa, parinte) {
+    const e = document.createElement("div");
+    e.className = clasa;
+    parinte.appendChild(e);
+    return e;
+  }
+  function scrie(zona, text) {
+    const t = el("text", zona);
+    text.split("*").forEach((bucata, i) => {
+      const n = document.createElement(i % 2 ? "b" : "span");
+      n.textContent = bucata;
+      t.appendChild(n);
+    });
+    // Litera cea mai mare care încape în zonă, fără să rupă cuvintele.
+    for (let m = 300; m >= 30; m -= 4) {
+      t.style.fontSize = m + "px";
+      if (t.scrollWidth <= zona.clientWidth && zona.scrollHeight <= zona.clientHeight) break;
+    }
+  }
+  function zonaMare(stil) {
+    const z = el("zona", cadru);
+    z.style.inset = stil;
+    if (DATE.eticheta) el("eticheta", z).textContent = DATE.eticheta;
+    scrie(z, DATE.text);
+  }
+
+  if (DATE.fel === "contrast") {
+    [["stanga", "#c92a2a", "left"], ["dreapta", "#2b8a3e", "right"]].forEach(([cheie, culoare, parte]) => {
+      const j = el("jumatate", cadru);
+      j.style[parte] = 0;
+      j.style.background = culoare;
+      scrie(el("zona", j), DATE[cheie]);
+    });
+    const z = el("zona", el("banda", cadru));
+    z.style.inset = "20px 230px 20px 50px";
+    scrie(z, DATE.text);
+  } else if (DATE.fel === "obiect") {
+    if (DATE.poza) {
+      const p = document.createElement("img");
+      p.className = "poza";
+      p.src = DATE.poza;
+      cadru.appendChild(p);
+    } else el("simbol", cadru).textContent = DATE.simbol;
+    zonaMare(DATE.poza ? "50px 600px 50px 60px" : "50px 620px 50px 60px");
+  } else zonaMare("50px 70px 90px 70px");
+</script>
+</body>
+</html>

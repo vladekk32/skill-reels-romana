@@ -19,10 +19,11 @@ Claude Code.
 3. Când termină, scrie `/reel-profil`, ca să învețe stilul tău. Dacă nu apare
    comanda, deschide un chat nou.
 
-**Manual:** apasă **Code → Download ZIP**, dezarhivează și copiază toate folderele
-din `skills` în `.claude/skills` din contul tău de utilizator (pe Windows:
-`C:\Users\NumeleTău\.claude\skills`).
-
+**Manual:** apasă **Code → Download ZIP** și dezarhivează. Pentru fiecare skill fă
+un folder cu numele lui în `.claude/skills` din contul tău de utilizator și pune
+fișierul în el, redenumit `SKILL.md`. Exemplu: `yt-titluri.md` devine
+`.claude/skills/yt-titluri/SKILL.md`. Fișierul `model.html` stă lângă
+`SKILL.md` din `yt-miniaturi`.
 ## YouTube
 
 | Scrii | Primești |
@@ -91,13 +92,18 @@ de mai sus.
 
 ## Pentru Claude: ce înseamnă „instalează”
 
-Descarcă acest repository într-un folder temporar. Copiază toate folderele din
-`skills` (12 cu `yt-` și 5 cu `reel-`) în `~/.claude/skills/`, cu toate fișierele
-din ele; `yt-miniaturi` are și `model.html`. Dacă există deja unul cu același
-nume, întreabă omul înainte să-l înlocuiești. Verifică la final că există cele 17
-fișiere `SKILL.md`, șterge folderul temporar și spune-i omului să înceapă cu
-`/reel-profil`. Nu instala ffmpeg acum.
+Fiecare fișier `yt-*.md` (12) și `reel-*.md` (5) din acest repository este un skill
+întreg. Descarcă repository-ul într-un folder temporar, apoi:
 
+1. Copiază fiecare fișier `NUME.md` ca `~/.claude/skills/NUME/SKILL.md`. Numele
+   trebuie să fie exact `SKILL.md`. Exemplu: `yt-titluri.md` devine
+   `~/.claude/skills/yt-titluri/SKILL.md`.
+2. Copiază `model.html` în `~/.claude/skills/yt-miniaturi/model.html`.
+3. `README.md` și `LICENSE` nu sunt skilluri. Nu le instala.
+
+Dacă există deja un skill cu același nume, întreabă omul înainte să-l înlocuiești.
+Verifică la final că există cele 17 fișiere `SKILL.md`, șterge folderul temporar și
+spune-i omului să înceapă cu `/reel-profil`. Nu instala ffmpeg acum.
 ## Licență
 
 MIT. Îl poți folosi, modifica și da mai departe, dacă păstrezi fișierul
